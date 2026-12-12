@@ -10,5 +10,7 @@ public class DemoApplication {
 		SpringApplication.run(DemoApplication.class, args);
 	}
 		//from properties nd yaml the priority will be given to -> application.properties
-		//
+		//three diff properties files for the different environmnet of running the application
+
+
 }
