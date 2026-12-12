@@ -6,15 +6,24 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("api/demo")
 public class DemoController {
 
     @Value("${app.welcome.message}")
-    private String message = "Hello, welcome";
+    private String message;
+
+    @Value("${app.welcome.code}")
+    private Integer code;
+
+    @Value("${app.welcome.users}")
+    private List<String> names;
 
     @GetMapping("/greet")
     public ResponseEntity<String> greet(){
-        return ResponseEntity.ok(message);
+        System.out.println(names);
+        return ResponseEntity.ok(message + " " + code);
     }
 }
